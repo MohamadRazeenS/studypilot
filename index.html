@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyPilot - Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">StudyPilot</h2>
+            <p class="tagline">Your learning companion</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#tasks" class="nav-link">My Tasks</a>
+                <a href="#calendar" class="nav-link">Calendar</a>
+                <a href="#progress" class="nav-link">My Progress</a>
+            </nav>
+
+            <div class="sidebar-note">
+                <h3>Keep going!</h3>
+                <p>Small steps every day lead to big results.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+                    <h1>Good afternoon!</h1>
+                    <p class="subtitle">
+                        Plan your day, focus on your goals, and make progress.
+                    </p>
+                </div>
+
+                <div class="date-card">
+                    <span>Today's date</span>
+                    <strong id="current-date">Loading...</strong>
+                    <span id="current-time">Loading...</span>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="stats-grid" id="progress">
+
+                <article class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="total-tasks">0</h2>
+                    <span>Tasks in your planner</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completed-tasks">0</h2>
+                    <span>Tasks finished</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pending-tasks">0</h2>
+                    <span>Tasks left to do</span>
+                </article>
+
+                <article class="stat-card">
+                    <p>Overall Progress</p>
+                    <h2 id="progress-percent">0%</h2>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Tasks and Calendar -->
+            <section class="content-grid">
+
+                <div class="panel tasks-panel" id="tasks">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>My Tasks</h2>
+                            <p>Stay on top of your studies.</p>
+                        </div>
+                        <button class="primary-button" id="add-task-button">
+                            + Add Task
+                        </button>
+                    </div>
+
+                    <form id="task-form" class="task-form" hidden>
+                        <label for="task-title">Task name</label>
+                        <input
+                            type="text"
+                            id="task-title"
+                            placeholder="e.g. Revise binary search"
+                            required
+                        >
+
+                        <label for="task-subject">Subject</label>
+                        <input
+                            type="text"
+                            id="task-subject"
+                            placeholder="e.g. Data Structures"
+                            required
+                        >
+
+                        <label for="task-deadline">Deadline</label>
+                        <input type="date" id="task-deadline" required>
+
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">
+                            Save Task
+                        </button>
+                    </form>
+
+                    <div class="task-list" id="task-list">
+                        <p class="empty-state">
+                            No tasks yet. Add your first study task!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel calendar-panel" id="calendar">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Study Calendar</h2>
+                            <p>Keep track of upcoming deadlines.</p>
+                        </div>
+                    </div>
+
+                    <div class="calendar-header">
+                        <button id="prev-month" aria-label="Previous month">
+                            &lt;
+                        </button>
+                        <h3 id="calendar-month">Month Year</h3>
+                        <button id="next-month" aria-label="Next month">
+                            &gt;
+                        </button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar dates will be added using JavaScript -->
+                    </div>
+
+                    <div class="upcoming-section">
+                        <h3>Upcoming deadlines</h3>
+                        <div id="upcoming-deadlines">
+                            <p class="empty-state">No upcoming deadlines.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Recommendation -->
+            <section class="panel recommendation-panel">
+                <div class="recommendation-icon">★</div>
+                <div>
+                    <p class="eyebrow">YOUR NEXT MOVE</p>
+                    <h2>Study smarter, not harder.</h2>
+                    <p id="study-recommendation">
+                        Add your study tasks to receive recommendations.
+                    </p>
+                </div>
+            </section>
+
+            <footer>
+                <p>StudyPilot · Build better study habits, one day at a time.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
